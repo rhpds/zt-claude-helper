@@ -1,7 +1,7 @@
-= Claude Lab Assistant
+# Claude Lab Assistant
 This is the result of some work I did teaching Claude Code how to create a zerotouch lab. 
 
-== How to use this? 
+## How to use this? 
 Well, this should be easy.  in my case I used vscodium with the official claude code for vscode plugin. You can authenticate to claude following the published docs on how to access claude as a red hatter.  Once you have the CLI setup, VSCodium more or less just works (tm)
 
 Clone this repo and then open the top folder in vscodium.  Claude should read the CLAUDE.md by default, and you can ask it to do something.  For example
