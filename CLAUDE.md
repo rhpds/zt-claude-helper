@@ -480,6 +480,36 @@ Quotes for engagement or humor
 ____
 ```
 
+### Real-World Context and Personas
+
+When creating labs that need real-world context and scenarios, use these standard fictitious elements:
+
+**The Company: Super-Business**
+- A fictitious company where all work is "super-businessey"
+- Generic enough to apply to various IT scenarios
+- Use when labs need a realistic business context
+
+**The Persona: Manager Scott**
+- An IT middle-manager at Super-Business
+- Background: Once had system administration skills but has been in management long enough to have lost most technical abilities
+- Character traits:
+  - Makes ridiculous demands
+  - Sometimes attempts to "help" by fixing problems but only makes them worse
+  - Leaves the actual cleanup and proper fixes to the lab participant
+  - Provides humorous but realistic scenarios of poor management decisions
+
+**Usage Guidelines:**
+- Use Manager Scott when you want to set up a scenario where something is broken or misconfigured
+- Manager Scott's "attempts to help" can be the source of problems students need to fix
+- This persona adds engagement and humor while maintaining educational value
+- Keep scenarios realistic enough to reflect actual workplace challenges
+
+**Example scenarios:**
+- Manager Scott tried to free up disk space by deleting "unnecessary" files (that were actually critical)
+- Manager Scott attempted to improve security by changing permissions on everything to 000
+- Manager Scott configured a service following a blog post from 2010 without understanding the implications
+- Manager Scott needs something done urgently but with unclear or changing requirements
+
 ### Script Requirements
 
 **All scripts must:**
