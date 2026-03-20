@@ -2,6 +2,15 @@
 
 This repository contains RHEL online lab definitions for the ZeroTouch platform. When creating or modifying labs in this repository, follow these patterns and conventions.
 
+## Generated Labs Directory
+
+**IMPORTANT**: When creating new labs, always place them in the `generated/` subdirectory.
+
+- New labs should be created at: `generated/zt-{lab-name}/`
+- The `generated/` directory is excluded from git tracking via `.gitignore`
+- This keeps the repository clean and separates generated content from templates and documentation
+- Example: A new lab called "lvm-expansion" should be created at `generated/zt-lvm-expansion/`
+
 ## Lab Structure
 
 Each lab is a self-contained directory named `zt-{lab-name}` with this structure:
@@ -59,16 +68,23 @@ zt-{lab-name}/
 
 **CRITICAL: Script naming must be exact**
 
-Each module directory must contain (if used):
+Each module directory MUST contain all three scripts:
 - `setup-{vmname}.sh` - Runs when module starts
-- `solve-{vmname}.sh` - Shows solution when solve button clicked
+- `solve-{vmname}.sh` - Contains all commands the participant should run
 - `validation-{vmname}.sh` - Validates completion (NOT `validate-{vmname}.sh`)
+
+**IMPORTANT: All modules require solve and validation scripts**
+- Even if `solveButton: false` in ui-config.yml, the solve script must exist
+- The solve script should contain ALL commands the lab participant is expected to run during that module
+- This enables testing, validation, and automated verification of lab functionality
+- The validation script should check that the expected state/changes from the module are complete
 
 **Script requirements:**
 - Use `#!/bin/sh` shebang (NOT `#!/bin/bash`)
 - Must be executable (`chmod +x`)
 - Should log to `/tmp/progress.log` for debugging
 - Exit with appropriate codes (0 for success, 1 for failure in validation)
+- Solve scripts should run all participant commands, not just log a message
 
 **Example minimal scripts:**
 
@@ -588,14 +604,19 @@ exit 0
 
 When asked to create a new lab:
 
-1. **Start with the template** - Copy `zt-rhel-tmm-template` as your base
-2. **Use module-## naming** for all content files and runtime directories
-3. **Copy utilities/** directory from template
-4. **Copy main.yml files** from template (do not create simplified versions)
-5. **Use correct script filenames** - `validation-rhel.sh` not `validate-rhel.sh`
-6. **Use `#!/bin/sh`** shebang in runtime scripts
-7. **Copy README.adoc and example-image.png** from template
-8. **Customize only:**
+1. **Create in generated/ directory** - All new labs go in `generated/zt-{lab-name}/`
+2. **Start with the template** - Copy `zt-rhel-tmm-template` as your base
+3. **Use module-## naming** for all content files and runtime directories
+4. **Copy utilities/** directory from template
+5. **Copy main.yml files** from template (do not create simplified versions)
+6. **Use correct script filenames** - `validation-rhel.sh` not `validate-rhel.sh`
+7. **Use `#!/bin/sh`** shebang in runtime scripts
+8. **Copy README.adoc and example-image.png** from template
+9. **Create ALL runtime automation scripts** for each module:
+   - `setup-{vmname}.sh` (optional, can be minimal)
+   - `solve-{vmname}.sh` (REQUIRED - contains all participant commands)
+   - `validation-{vmname}.sh` (REQUIRED - validates module completion)
+10. **Customize only:**
    - config/ files (instances, networks, firewall)
    - ui-config.yml (module labels)
    - site.yml (title and start_page)
@@ -609,6 +630,8 @@ When asked to create a new lab:
 - Use custom module names like `01-introduction.adoc` - must be `module-01.adoc`
 - Name validation scripts `validate-rhel.sh` - must be `validation-rhel.sh`
 - Use `#!/bin/bash` in runtime scripts - use `#!/bin/sh`
+- Skip creating solve/validation scripts for any module (ALL modules need them)
+- Create empty solve scripts that only log - they must contain actual participant commands
 - Use `instances:` as top-level key (use `virtualmachines:`)
 - Define a separate "root" disk (use `image_size:` instead)
 - Add additional disks for general storage needs (increase `image_size` instead)
@@ -626,6 +649,8 @@ When asked to create a new lab:
 - Follow the `module-##` naming pattern exactly
 - Use `validation-rhel.sh` for validation scripts
 - Use `#!/bin/sh` for runtime scripts
+- Create solve and validation scripts for ALL modules (even if solveButton is false)
+- Put all participant commands in solve scripts for testing purposes
 - Reference existing working labs for patterns
 - Use quoted strings for memory/size values
 - Increase `image_size` if you need more disk space for general purposes (e.g., "40G" instead of "20G")
