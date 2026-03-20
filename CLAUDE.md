@@ -123,6 +123,20 @@ virtualmachines:
 #        targetPort: 9090
 #        tls: true
 #        tls_termination: Edge
+    # For disk/filesystem management labs only
+    # disks:
+    #   - metadata:
+    #       name: "rhel-lvm-INSTANCEGUID"
+    #     spec:
+    #       source:
+    #         blank: {}
+    #       pvc:
+    #         accessModes:
+    #           - ReadWriteMany
+    #         volumeMode: Block
+    #         resources:
+    #           requests:
+    #             storage: "5G"
 ```
 
 **Key points:**
@@ -133,7 +147,42 @@ virtualmachines:
 - Memory and sizes use quoted strings with units: `"4G"`, `"20G"`, `"40G"`
 - Always include the `AnsibleGroup: bastions` tag
 - Networks is just `- default` (simple list format)
-- **IMPORTANT**: Additional disks (via `disks:` section) may not work as expected - if you need more disk space, increase `image_size` instead
+
+**Additional Disks:**
+- **For most labs**: Do NOT add additional disks - if you need more disk space, increase `image_size` instead
+- **For disk/filesystem management labs**: You CAN add additional disks using the `disks:` section shown in the commented example above
+- When adding disks, use the exact format from the template with `INSTANCEGUID` in the name
+- Additional disks are useful when the lab's purpose is to teach disk management, LVM operations, or filesystem tasks
+
+### When to Use Additional Disks
+
+**Use additional disks when:**
+- The lab teaches disk partitioning, LVM, or filesystem management
+- Students need to practice adding new storage to a system
+- The lab requires demonstrating disk-related operations (pvcreate, vgextend, etc.)
+- You need an "unformatted" or "raw" disk for students to work with
+
+**Do NOT use additional disks when:**
+- You simply need more storage space for applications or data (use larger `image_size` instead)
+- The lab is not focused on disk/storage management topics
+- You want additional space in an existing filesystem or volume group
+
+**Configuration pattern for additional disks:**
+```yaml
+    disks:
+      - metadata:
+          name: "rhel-lvm-INSTANCEGUID"  # INSTANCEGUID will be replaced at runtime
+        spec:
+          source:
+            blank: {}                     # Creates an empty/unformatted disk
+          pvc:
+            accessModes:
+              - ReadWriteMany
+            volumeMode: Block
+            resources:
+              requests:
+                storage: "5G"             # Size of the additional disk
+```
 
 ### networks.yaml Format
 
@@ -483,7 +532,7 @@ When asked to create a new lab:
 - Use `#!/bin/bash` in runtime scripts - use `#!/bin/sh`
 - Use `instances:` as top-level key (use `virtualmachines:`)
 - Define a separate "root" disk (use `image_size:` instead)
-- Try to add additional disks via `disks:` section (doesn't work reliably - increase `image_size` instead)
+- Add additional disks for general storage needs (increase `image_size` instead)
 - Specify subnet/gateway/dhcp in networks.yaml
 - Use `port:` and `path:` for terminal tabs (use `url: /wetty`)
 - Use wrong UI bundle URL (must be `nookbag-bundle` not `course-ui`)
@@ -500,7 +549,8 @@ When asked to create a new lab:
 - Use `#!/bin/sh` for runtime scripts
 - Reference existing working labs for patterns
 - Use quoted strings for memory/size values
-- Increase `image_size` if you need more disk space (e.g., "40G" instead of "20G")
+- Increase `image_size` if you need more disk space for general purposes (e.g., "40G" instead of "20G")
+- Add additional disks via `disks:` section ONLY for disk/filesystem management labs
 - Keep networks.yaml minimal
 - Make scripts executable
 - Use clear pass/fail messages in validation scripts
