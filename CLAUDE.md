@@ -498,9 +498,21 @@ When creating labs that need real-world context and scenarios, use these standar
   - Leaves the actual cleanup and proper fixes to the lab participant
   - Provides humorous but realistic scenarios of poor management decisions
 
+**The Persona: Sysadmin Nate**
+- An experienced systems administrator at Super-Business
+- Background: Has been dealing with Manager Scott's shenanigans for years and has learned patience
+- Character traits:
+  - Knowledgeable and helpful
+  - Provides practical wisdom and hints
+  - Offers guidance without giving away the complete solution
+  - Sometimes shares war stories about previous Manager Scott incidents
+  - Acts as a mentor figure to the lab participant
+
 **Usage Guidelines:**
 - Use Manager Scott when you want to set up a scenario where something is broken or misconfigured
 - Manager Scott's "attempts to help" can be the source of problems students need to fix
+- Use Sysadmin Nate when you need to provide hints, direction, or context to the participant
+- Nate can leave notes, send helpful emails, or provide documentation that guides students
 - This persona adds engagement and humor while maintaining educational value
 - Keep scenarios realistic enough to reflect actual workplace challenges
 
@@ -509,6 +521,43 @@ When creating labs that need real-world context and scenarios, use these standar
 - Manager Scott attempted to improve security by changing permissions on everything to 000
 - Manager Scott configured a service following a blog post from 2010 without understanding the implications
 - Manager Scott needs something done urgently but with unclear or changing requirements
+- Sysadmin Nate leaves a helpful note: "When Scott messes with permissions, always check /var/log first"
+- Sysadmin Nate sends an email: "I've seen this before - check the systemd journal, that usually tells the story"
+
+**Example: Nate's Hint for a Broken Web Server**
+
+When Manager Scott breaks something (like the web server), Sysadmin Nate might leave a helpful note:
+
+```asciidoc
+[NOTE]
+====
+*From: Nate (Senior Sysadmin)*
+
+Hey,
+
+Saw Scott's email. Yeah... he did it again. Deep breath - we'll get through this.
+
+Few pointers from the last time Scott "cleaned up" a server:
+
+1. **Start with the logs** - `journalctl -u httpd -n 50` (or whatever your web service is called). The errors will tell you what's actually broken, not what Scott *thinks* is broken.
+
+2. **Check what's running** - `systemctl status httpd` is your friend. If it's not running, try to start it and watch what fails.
+
+3. **Permission problems** - If you see "Permission denied" everywhere, remember that /etc needs to be readable. At minimum, most things in there should be 644 for files and 755 for directories. You'll probably need to fix that before anything else works.
+
+4. **Missing files** - If config files are gone, check if there are .rpmsave or package backups. Worst case, reinstalling the web server package will restore default configs.
+
+Work methodically. Fix one thing at a time. You've got this.
+
+Also, when you're done, maybe document the correct procedure so we can send it to Scott. (He won't read it, but we can try.)
+
+-Nate
+
+P.S. - I keep a backup of our standard httpd.conf in `/home/nate/templates/` just for occasions like this.
+====
+```
+
+This shows how Nate provides systematic guidance without solving the problem completely, while adding character and realism to the lab experience.
 
 ### Script Requirements
 
